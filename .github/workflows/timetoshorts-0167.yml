@@ -1,0 +1,22 @@
+name: TimeToShorts 0.16.7
+on:
+  push:
+    branches: [timetoshorts-v0.16.7]
+    paths: [package/SHA256SUMS]
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify and publish Windows release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd package
+          cat part-* > TimeToShortsDownloader.exe
+          sha256sum -c SHA256SUMS
+          gh release create timetoshorts-v0.16.7 TimeToShortsDownloader.exe --target main --latest=false --title '타임투쇼츠 다운로더 v0.16.7' --notes 'Windows용입니다. 기존 다운로더를 종료한 뒤 아래 EXE 파일을 실행하고 수강생 비밀번호를 입력해 주세요.'
