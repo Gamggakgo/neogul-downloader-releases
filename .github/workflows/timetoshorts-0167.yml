@@ -17,6 +17,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           cd package
-          cat part-* > TimeToShortsDownloader.exe
+          gh release download v0.16.4 -R Gamggakgo/neogul-downloader-releases -p NeogulDownloader.exe -O original.exe
+          cat part-* > delta.bin
+          python3 assemble.py
           sha256sum -c SHA256SUMS
-          gh release create timetoshorts-v0.16.7 TimeToShortsDownloader.exe --target main --latest=false --title '타임투쇼츠 다운로더 v0.16.7' --notes 'Windows용입니다. 기존 다운로더를 종료한 뒤 아래 EXE 파일을 실행하고 수강생 비밀번호를 입력해 주세요.'
+          gh release create -R Gamggakgo/neogul-downloader-releases timetoshorts-v0.16.7 TimeToShortsDownloader.exe --target main --latest=false --title '타임투쇼츠 다운로더 v0.16.7' --notes 'Windows용입니다. 기존 다운로더를 종료한 뒤 아래 EXE 파일을 실행하고 수강생 비밀번호를 입력해 주세요.'
