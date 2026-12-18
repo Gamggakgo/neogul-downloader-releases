@@ -1,0 +1,21 @@
+name: Publish AppleSilicon macOS
+on:
+  push:
+    branches: [mac-AppleSilicon-0168]
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verify and attach signed Mac app image
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          curl --retry 2 -fsSL 'https://timetoshorts-downloader.vercel.app/build-AppleSilicon' -o mac.zip
+          echo '323699f7cd51d40aba065768ea0ad8dbba603b66ddf86d0caf87f0dd91543f72  mac.zip' | sha256sum -c -
+          unzip -p mac.zip '*.dmg' > TimeToShortsDownloader-AppleSilicon.dmg
+          test "$(stat -c%s TimeToShortsDownloader-AppleSilicon.dmg)" -gt 100000000
+          sha256sum TimeToShortsDownloader-AppleSilicon.dmg
+          gh release upload timetoshorts-v0.16.8 TimeToShortsDownloader-AppleSilicon.dmg -R Gamggakgo/neogul-downloader-releases
