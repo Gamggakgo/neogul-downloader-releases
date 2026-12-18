@@ -1,0 +1,21 @@
+name: Publish Intel macOS
+on:
+  push:
+    branches: [mac-Intel-0168]
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verify and attach signed Mac app image
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          curl --retry 2 -fsSL 'https://timetoshorts-downloader.vercel.app/build-Intel' -o mac.zip
+          echo '6e15388e6da9cecc126348cc3cdb69f2c36b8deadacb9432af75e47bd861b683  mac.zip' | sha256sum -c -
+          unzip -p mac.zip '*.dmg' > TimeToShortsDownloader-Intel.dmg
+          test "$(stat -c%s TimeToShortsDownloader-Intel.dmg)" -gt 100000000
+          sha256sum TimeToShortsDownloader-Intel.dmg
+          gh release upload timetoshorts-v0.16.8 TimeToShortsDownloader-Intel.dmg -R Gamggakgo/neogul-downloader-releases
