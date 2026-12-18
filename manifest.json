@@ -1,7 +1,7 @@
 {
-    "latest_version": "0.16.4",
-    "min_version": "0.12.1",
-    "download_url": "https://github.com/Gamggakgo/neogul-downloader-releases/releases/download/v0.16.4/NeogulDownloader.exe",
-    "notes": "자잘한 버그를 한꺼번에 잡았어요 🛠 링크+설명문 붙여넣기, 작은 창 제목 잘림 등!",
-    "access_sha256": "f544bbe399c5ea3f2f25684b8802a9830153baa13cbc7bf2ebb2e4255e1b43db"
+  "latest_version": "0.16.8",
+  "min_version": "0.12.1",
+  "download_url": "https://github.com/Gamggakgo/neogul-downloader-releases/releases/download/timetoshorts-v0.16.8/TimeToShortsDownloader.exe",
+  "notes": "너굴의 쇼츠 공방이 타임투쇼츠 다운로더로 바뀌었어요. Windows에서 업데이트하면 기존 인증과 저장 폴더가 유지됩니다.",
+  "access_sha256": "f544bbe399c5ea3f2f25684b8802a9830153baa13cbc7bf2ebb2e4255e1b43db"
 }
