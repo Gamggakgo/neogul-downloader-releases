@@ -1,0 +1,23 @@
+name: TimeToShorts Windows 0.16.8
+on:
+  push:
+    branches: [publish-windows-0168]
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify and publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd package
+          gh release download timetoshorts-v0.16.7 -R Gamggakgo/neogul-downloader-releases -p TimeToShortsDownloader.exe -O original.exe
+          cat part-* > upgrade.bin
+          python3 assemble.py
+          sha256sum -c SHA256SUMS
+          gh release create timetoshorts-v0.16.8 -R Gamggakgo/neogul-downloader-releases TimeToShortsDownloader.exe --target main --latest=false --title '타임투쇼츠 다운로더 v0.16.8' --notes 'Windows용입니다. 기존 인증과 저장 폴더를 유지합니다. 처음 이용하는 분은 강의에서 안내받은 비밀번호를 입력하세요.'
