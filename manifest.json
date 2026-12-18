@@ -2,6 +2,7 @@
   "latest_version": "0.16.8",
   "min_version": "0.12.1",
   "download_url": "https://github.com/Gamggakgo/neogul-downloader-releases/releases/download/timetoshorts-v0.16.8/TimeToShortsDownloader.exe",
-  "notes": "너굴의 쇼츠 공방이 타임투쇼츠 다운로더로 바뀌었어요. Windows에서 업데이트하면 기존 인증과 저장 폴더가 유지됩니다.",
-  "access_sha256": "f544bbe399c5ea3f2f25684b8802a9830153baa13cbc7bf2ebb2e4255e1b43db"
+  "notes": "타임투쇼츠 다운로더로 업데이트하면 기존 인증과 저장 폴더가 유지됩니다. Mac은 안내 페이지에서 기종별 DMG를 받아 설치하세요. Apple 개발자 서명 및 공증이 없어 실행이 차단될 수 있습니다.",
+  "access_sha256": "f544bbe399c5ea3f2f25684b8802a9830153baa13cbc7bf2ebb2e4255e1b43db",
+  "release_page": "https://timetoshorts-downloader.vercel.app/#mac"
 }
